@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guillermo Jorge Lopez Ticona - CV</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #0a0e14;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .cv-container {
+            max-width: 1000px;
+            width: 100%;
+            background: #141a22;
+            border-radius: 32px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            padding: 45px 50px;
+            transition: all 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        /* ===== HEADER / PRESENTACIÓN ===== */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 30px;
+            margin-bottom: 32px;
+        }
+
+        .hero-left h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            color: #f0f4fa;
+            line-height: 1.1;
+        }
+
+        .hero-left h1 span {
+            color: #6c8fb5;
+            font-weight: 300;
+        }
+
+        .hero-left .tagline {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #8aa3bc;
+            margin-top: 10px;
+            letter-spacing: -0.2px;
+        }
+
+        .hero-left .tagline strong {
+            background: rgba(108, 143, 181, 0.15);
+            padding: 3px 14px;
+            border-radius: 30px;
+            font-weight: 500;
+            color: #b0c9e0;
+            border: 1px solid rgba(108, 143, 181, 0.2);
+        }
+
+        .hero-right {
+            text-align: right;
+            margin-top: 8px;
+        }
+
+        .hero-right .btn-learn {
+            display: inline-block;
+            background: transparent;
+            color: #b0c9e0;
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: 0.3s;
+            border: 1px solid rgba(108, 143, 181, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        .hero-right .btn-learn:hover {
+            background: rgba(108, 143, 181, 0.15);
+            border-color: #6c8fb5;
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(108, 143, 181, 0.1);
+            color: #ffffff;
+        }
+
+        /* ===== SECCIÓN HABILIDADES ===== */
+        .skills-section {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            padding: 24px 30px;
+            margin-bottom: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+        }
+
+        .skills-section h2 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #6c8fb5;
+            font-weight: 600;
+            margin-bottom: 18px;
+            opacity: 0.8;
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 18px;
+        }
+
+        .skill-badge {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #d0dce8;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .skill-badge .icon {
+            font-size: 1.1rem;
+        }
+
+        .skill-badge.highlight {
+            background: rgba(108, 143, 181, 0.15);
+            color: #b0c9e0;
+            border-color: rgba(108, 143, 181, 0.3);
+        }
+
+        .skill-badge:hover {
+            transform: translateY(-2px);
+            background: rgba(108, 143, 181, 0.1);
+            border-color: rgba(108, 143, 181, 0.4);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ===== FILA DE EDUCACIÓN / EXPERIENCIA ===== */
+        .row-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 18px;
+            padding: 22px 26px 26px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+        }
+
+        .info-card h3 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #6c8fb5;
+            font-weight: 600;
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 12px;
+            opacity: 0.8;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-item .label {
+            font-weight: 500;
+            color: #c8d6e3;
+            font-size: 0.98rem;
+        }
+
+        .info-item .value {
+            color: #6c8fb5;
+            font-weight: 500;
+            background: rgba(108, 143, 181, 0.1);
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(108, 143, 181, 0.1);
+        }
+
+        .info-item .value.green {
+            background: rgba(76, 175, 80, 0.1);
+            color: #81c784;
+            border-color: rgba(76, 175, 80, 0.15);
+        }
+
+        /* ===== CASOS DE ESTUDIO ===== */
+        .case-studies {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 18px;
+            padding: 22px 26px 26px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            margin-top: 6px;
+            backdrop-filter: blur(10px);
+        }
+
+        .case-studies h3 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #6c8fb5;
+            font-weight: 600;
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 12px;
+            opacity: 0.8;
+        }
+
+        .case-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .case-item:last-child {
+            border-bottom: none;
+        }
+
+        .case-item .case-title {
+            font-weight: 500;
+            color: #d0dce8;
+        }
+
+        .case-item .case-link {
+            color: #6c8fb5;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            background: rgba(108, 143, 181, 0.08);
+            padding: 4px 18px;
+            border-radius: 40px;
+            transition: 0.3s;
+            border: 1px solid rgba(108, 143, 181, 0.1);
+        }
+
+        .case-item .case-link:hover {
+            background: rgba(108, 143, 181, 0.15);
+            border-color: rgba(108, 143, 181, 0.3);
+            color: #ffffff;
+        }
+
+        /* ===== CONTACTO (WHATSAPP) ===== */
+        .contact-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .contact-whatsapp {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(37, 211, 102, 0.12);
+            color: #81c784;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: 0.3s;
+            border: 1px solid rgba(37, 211, 102, 0.2);
+        }
+
+        .contact-whatsapp:hover {
+            background: rgba(37, 211, 102, 0.2);
+            transform: scale(1.02);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.1);
+            border-color: rgba(37, 211, 102, 0.4);
+        }
+
+        .contact-whatsapp .icon-wa {
+            font-size: 1.4rem;
+        }
+
+        .contact-extra {
+            color: #6c8fb5;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* ===== DECORACIÓN ===== */
+        .glow-effect {
+            position: relative;
+        }
+
+        .glow-effect::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 20%, rgba(108, 143, 181, 0.03), transparent 70%);
+            pointer-events: none;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 780px) {
+            .cv-container {
+                padding: 28px 20px;
+            }
+            .hero {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .hero-right {
+                text-align: left;
+                width: 100%;
+            }
+            .hero-left h1 {
+                font-size: 2.4rem;
+            }
+            .row-2col {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+            .skills-grid {
+                gap: 10px;
+            }
+            .skill-badge {
+                padding: 6px 16px;
+                font-size: 0.85rem;
+            }
+            .contact-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 14px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .hero-left h1 {
+                font-size: 1.9rem;
+            }
+            .info-item {
+                flex-wrap: wrap;
+                gap: 4px;
+            }
+            .cv-container {
+                padding: 20px 16px;
+                border-radius: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        
+        <!-- ===== HERO ===== -->
+        <div class="hero">
+            <div class="hero-left">
+                <h1>Guillermo Jorge <span>Lopez Ticona</span></h1>
+                <div class="tagline">
+                    <strong>Ingeniero de Sistemas</strong> · Especialista en hardware y bajo nivel
+                </div>
+            </div>
+            <div class="hero-right">
+                <a href="#" class="btn-learn">⟶ Ver más</a>
+            </div>
+        </div>
+
+        <!-- ===== HABILIDADES ===== -->
+        <div class="skills-section">
+            <h2>⚡ Habilidades técnicas</h2>
+            <div class="skills-grid">
+                <span class="skill-badge highlight"><span class="icon">⚙️</span> C / C++</span>
+                <span class="skill-badge highlight"><span class="icon">🔧</span> Assembler (x86/ARM)</span>
+                <span class="skill-badge"><span class="icon">💡</span> Sistemas Digitales</span>
+                <span class="skill-badge"><span class="icon">🔌</span> Electrónica Analógica</span>
+                <span class="skill-badge"><span class="icon">🔄</span> Sistemas de Control Analógico</span>
+                <span class="skill-badge"><span class="icon">🧠</span> Optimización & Depuración</span>
+                <span class="skill-badge"><span class="icon">📡</span> Microcontroladores</span>
+                <span class="skill-badge"><span class="icon">🔬</span> FPGA / VHDL</span>
+            </div>
+        </div>
+
+        <!-- ===== EDUCACIÓN + EXPERIENCIA ===== -->
+        <div class="row-2col">
+            <div class="info-card">
+                <h3>🎓 Educación</h3>
+                <div class="info-item">
+                    <span class="label">Ingeniería de Sistemas</span>
+                    <span class="value">UNSA</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Especialización</span>
+                    <span class="value green">Sistemas Embebidos</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Certificación</span>
+                    <span class="value">C++ Advanced</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Electrónica</span>
+                    <span class="value">Analógica / Digital</span>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>💼 Experiencia</h3>
+                <div class="info-item">
+                    <span class="label">Desarrollador Firmware</span>
+                    <span class="value green">3+ años</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Ingeniero de Control</span>
+                    <span class="value">2 años</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Diseño de sistemas digitales</span>
+                    <span class="value">FPGA / VHDL</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Proyectos destacados</span>
+                    <span class="value green">6+</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== CASOS DE ESTUDIO ===== -->
+        <div class="case-studies">
+            <h3>📂 Casos de estudio</h3>
+            <div class="case-item">
+                <span class="case-title">Controlador PID analógico para motores DC</span>
+                <a href="#" class="case-link">Ver caso →</a>
+            </div>
+            <div class="case-item">
+                <span class="case-title">Sistema de adquisición de datos con ADC y FPGA</span>
+                <a href="#" class="case-link">Ver caso →</a>
+            </div>
+            <div class="case-item">
+                <span class="case-title">Optimización en Assembler para procesamiento de señales</span>
+                <a href="#" class="case-link">Ver caso →</a>
+            </div>
+        </div>
+
+        <!-- ===== CONTACTO ===== -->
+        <div class="contact-bar">
+            <a href="https://wa.me/59165610694" target="_blank" class="contact-whatsapp">
+                <span class="icon-wa">📱</span> +591 65610694
+                <span style="font-weight:300; margin-left:6px; opacity:0.7;">· WhatsApp</span>
+            </a>
+            <div class="contact-extra">
+                📧 guillermo.lopez@email.com · 📍 Bolivia
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
